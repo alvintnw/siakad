@@ -1,0 +1,21 @@
+# Hanya untuk uji coba di komputer sendiri
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: lokal12345
+      MYSQL_DATABASE: siakad
+    volumes: [dbdata:/var/lib/mysql]
+  web:
+    build: .
+    ports: ["127.0.0.1:8080:80"]
+    environment:
+      MYSQLHOST: db
+      MYSQLUSER: root
+      MYSQLPASSWORD: lokal12345
+      MYSQLDATABASE: siakad
+      ADMIN_PASSWORD: admin12345
+      DEMO_PASSWORD: demo12345
+    depends_on: [db]
+volumes:
+  dbdata:

@@ -1,0 +1,44 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(30) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','dosen','mahasiswa') NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS dosen (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL UNIQUE,
+  nidn VARCHAR(20) NOT NULL UNIQUE,
+  nama VARCHAR(100) NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS mahasiswa (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL UNIQUE,
+  nim VARCHAR(20) NOT NULL UNIQUE,
+  nama VARCHAR(100) NOT NULL,
+  prodi VARCHAR(60) NOT NULL,
+  angkatan SMALLINT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS mata_kuliah (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kode VARCHAR(15) NOT NULL UNIQUE,
+  nama VARCHAR(100) NOT NULL,
+  sks TINYINT NOT NULL,
+  dosen_id INT NOT NULL,
+  FOREIGN KEY (dosen_id) REFERENCES dosen(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS krs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  mahasiswa_id INT NOT NULL,
+  mata_kuliah_id INT NOT NULL,
+  periode VARCHAR(30) NOT NULL,
+  nilai ENUM('A','A-','B+','B','B-','C+','C','D','E') NULL,
+  UNIQUE KEY unik_krs (mahasiswa_id, mata_kuliah_id, periode),
+  FOREIGN KEY (mahasiswa_id) REFERENCES mahasiswa(id) ON DELETE CASCADE,
+  FOREIGN KEY (mata_kuliah_id) REFERENCES mata_kuliah(id)
+) ENGINE=InnoDB;
