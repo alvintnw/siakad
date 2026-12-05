@@ -1,17 +1,50 @@
 # SIAKAD - Sistem Akademik Mahasiswa
 
-PHP 8.3 (PDO) + MySQL 8 + Bootstrap 5.
+Aplikasi web untuk mengelola data akademik: data master, Kartu Rencana Studi (KRS), input nilai, dan Kartu Hasil Studi (KHS). Memiliki tiga peran pengguna: admin, dosen, dan mahasiswa.
+
+![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 
 ## Fitur
-- Admin: kelola mahasiswa, dosen, mata kuliah
-- Dosen: input nilai mata kuliah yang diampu
-- Mahasiswa: isi KRS (maks. 24 SKS), lihat KHS, IPS, IPK, cetak
-- Keamanan: password di-hash, prepared statement, token CSRF, pembatasan per peran
+| Peran | Fitur |
+|---|---|
+| Admin | Kelola data mahasiswa, dosen, dan mata kuliah |
+| Dosen | Input nilai untuk mata kuliah yang diampu |
+| Mahasiswa | Isi KRS (maks. 24 SKS), lihat KHS, IPS, IPK, dan cetak |
+
+Semua peran dapat mengganti password sendiri.
+
+**Keamanan:** password di-hash, prepared statement, token CSRF, dan pembatasan akses per peran.
+
+## Screenshot
+
+### Login
+![Halaman login](docs/screenshots/01-login.png)
+
+### Admin
+| Dashboard | Data Mahasiswa |
+|---|---|
+| ![Dashboard admin](docs/screenshots/02-dashboard-admin.png) | ![Data mahasiswa](docs/screenshots/03-data-mahasiswa.png) |
+
+| Data Dosen | Data Mata Kuliah |
+|---|---|
+| ![Data dosen](docs/screenshots/04-data-dosen.png) | ![Data mata kuliah](docs/screenshots/05-data-matakuliah.png) |
+
+### Mahasiswa
+| Kartu Rencana Studi | Kartu Hasil Studi |
+|---|---|
+| ![KRS](docs/screenshots/06-krs.png) | ![KHS](docs/screenshots/07-khs.png) |
+
+### Dosen
+![Input nilai](docs/screenshots/08-input-nilai.png)
 
 ## Struktur
     public/index.php   pintu masuk (document root)
     app/               logika dan halaman
     database/          schema.sql dan init.php
+    docker/            skrip start container
+    docs/screenshots/  gambar untuk README
 
 ## Relasi database
     users 1--1 mahasiswa 1--* krs *--1 mata_kuliah *--1 dosen 1--1 users
